@@ -1,0 +1,81 @@
+
+name: Feature Request
+description: Suggest a feature or improvement for Beyond Lens.
+title: "[Feature]: "
+labels: ["enhancement"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## ✨ Beyond Lens — Feature Request
+        Better ideas. Better experiences.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What problem would this feature solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Describe how the feature should work.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - New functionality
+        - UI / UX
+        - Performance
+        - Accessibility
+        - Security and privacy
+        - AI assistance
+        - Developer experience
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: benefit
+    attributes:
+      label: Expected impact
+      description: Who benefits from this feature and how?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: What would demonstrate successful implementation?
+      placeholder: |
+        - The user can...
+        - The system should...
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Mockups, references or technical considerations.
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before submitting
+      options:
+        - label: I have checked for similar feature requests.
+          required: true
