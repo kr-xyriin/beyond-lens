@@ -32,8 +32,8 @@ jobs:
         run: |
           cp assets/commit-activity.svg /tmp/commit-activity.svg
 
-          git fetch origin automation/generated
-          git switch -C automation/generated origin/automation/generated
+          git fetch origin automation
+          git switch -C automation origin/automation
 
           mkdir -p assets
           cp /tmp/commit-activity.svg assets/commit-activity.svg
@@ -49,4 +49,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git commit -m "docs: update repository activity graph [skip ci]"
-          git push origin automation/generated
+          git push origin automation
