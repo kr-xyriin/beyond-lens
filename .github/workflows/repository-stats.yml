@@ -1,3 +1,4 @@
+
 name: Update repository activity graph
 
 on:
@@ -10,24 +11,42 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: repository-stats
+  cancel-in-progress: false
+
 jobs:
   generate:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout full history
+      - name: Checkout main history
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
+
       - name: Generate graph
         run: python3 scripts/generate_stats.py
-      - name: Commit updated graph
+
+      - name: Publish graph to automation branch
         run: |
+          cp assets/commit-activity.svg /tmp/commit-activity.svg
+
+          git fetch origin automation/generated
+          git switch -C automation/generated origin/automation/generated
+
+          mkdir -p assets
+          cp /tmp/commit-activity.svg assets/commit-activity.svg
+
           git add assets/commit-activity.svg
+
           if git diff --cached --quiet; then
             echo "Graph unchanged"
             exit 0
           fi
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git commit -m "docs: update repository activity graph [skip ci]"
-          git push
+          git push origin automation/generated
