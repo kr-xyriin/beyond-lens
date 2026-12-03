@@ -18,25 +18,30 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout main history
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: main
           fetch-depth: 0
+          path: source
 
       - name: Generate graph
+        working-directory: source
         run: python3 scripts/generate_stats.py
 
+      - name: Checkout automation branch
+        uses: actions/checkout@v5
+        with:
+          ref: automation
+          path: generated
+
       - name: Publish graph to automation branch
+        working-directory: generated
         run: |
-          cp assets/commit-activity.svg /tmp/commit-activity.svg
-
-          git fetch origin automation
-          git switch -C automation origin/automation
-
           mkdir -p assets
-          cp /tmp/commit-activity.svg assets/commit-activity.svg
+          cp ../source/assets/commit-activity.svg assets/commit-activity.svg
 
           git add assets/commit-activity.svg
 
