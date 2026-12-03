@@ -1,0 +1,10 @@
+name: Beyond Lens Security Configuration
+
+paths-ignore:
+  # Historical prototypes retained for reference.
+  # These files are not part of the active application.
+  - 'archive/**'
+
+  # Generated files and installed dependencies.
+  - '**/node_modules/**'
+  - '**/dist/**'
