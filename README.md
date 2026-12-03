@@ -61,7 +61,7 @@ College decisions deserve more than brochures and rankings. **Beyond Lens** is b
 
 <div align="center">
 
-![Beyond Lens Commit Activity](https://raw.githubusercontent.com/kr-xyriin/beyond-lens/automation/generated/assets/commit-activity.svg)
+![Beyond Lens Commit Activity](https://raw.githubusercontent.com/kr-xyriin/beyond-lens/refs/heads/automation/assets/commit-activity.svg)
 
 </div>
 
