@@ -1,0 +1,99 @@
+
+name: Bug Report
+description: Report unexpected behaviour or broken functionality.
+title: "[Bug]: "
+labels: ["bug"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 🐛 Beyond Lens — Bug Report
+        Help us make Beyond Lens more reliable.
+        Please do not include credentials or personal information.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug description
+      description: What went wrong?
+      placeholder: Describe the problem clearly.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected component
+      options:
+        - Frontend
+        - Backend / API
+        - Authentication
+        - Database
+        - Booking system
+        - AI assistance
+        - Payments
+        - Documentation
+        - Infrastructure / CI
+        - Other / Unknown
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open...
+        2. Click...
+        3. Observe...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - Critical - Core functionality unavailable
+        - High - Major functionality affected
+        - Medium - Partial functionality affected
+        - Low - Minor or cosmetic issue
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: OS, browser, device, version or commit SHA
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots or error logs
+      description: Remove sensitive information before uploading.
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before submitting
+      options:
+        - label: I have checked for existing reports of this issue.
+          required: true
+        - label: This report contains no credentials or sensitive data.
+          required: true
